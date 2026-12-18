@@ -1,0 +1,36 @@
+[project]
+name = "gainflow-dify-plugin"
+version = "0.0.1"
+description = "Gainflow tools for Dify: read web pages and PDFs as Markdown, search the web, map sites, and look up brand kits with KYB."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "dify_plugin==0.10.2",
+  "gainflow==0.10.1",
+]
+
+[dependency-groups]
+dev = [
+  "ruff==0.11.10",
+  "pyright==1.1.400",
+  "pytest==9.0.3",
+]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN"]
+
+[tool.pyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.12"
+include = ["tools", "provider", "tests", "main.py"]
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = false

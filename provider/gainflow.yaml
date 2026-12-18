@@ -1,0 +1,30 @@
+identity:
+  author: gainflow
+  name: gainflow
+  label:
+    en_US: Gainflow
+  description:
+    en_US: Read live web pages and PDFs as Markdown, search the web, list a site's pages, and look up brand kits with KYB data.
+  icon: icon.png
+  tags:
+    - search
+    - utilities
+credentials_for_provider:
+  gainflow_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Gainflow API key
+    placeholder:
+      en_US: Paste your Gainflow API key
+    help:
+      en_US: Create a key in the Gainflow console. New accounts get 1,000 free credits.
+    url: https://app.gainflow.ai/api-keys
+tools:
+  - tools/scrape_url.yaml
+  - tools/search_web.yaml
+  - tools/map_site.yaml
+  - tools/lookup_brand.yaml
+extra:
+  python:
+    source: provider/gainflow.py

@@ -1,0 +1,56 @@
+identity:
+  name: map_site
+  author: gainflow
+  label:
+    en_US: Map Site
+description:
+  human:
+    en_US: List the page URLs found on one website, optionally only those matching a word. Costs 1 Gainflow credit.
+  llm: Use this when you know the website but not the right page on it. Returns one page URL per line, optionally only URLs that match a word. Costs 1 Gainflow credit.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Site URL
+    human_description:
+      en_US: Any URL on the site to list.
+    llm_description: Any URL on the site.
+    placeholder:
+      en_US: https://docs.gainflow.ai
+  - name: search
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Keep URLs matching
+    human_description:
+      en_US: Optional. Keep only URLs that match this word.
+    llm_description: Keep only URLs matching this word.
+  - name: limit
+    type: number
+    required: false
+    form: form
+    default: 100
+    min: 1
+    max: 5000
+    label:
+      en_US: Number of URLs
+    human_description:
+      en_US: How many URLs to return, from 1 to 5000.
+    llm_description: How many URLs to return, from 1 to 5000.
+output_schema:
+  type: object
+  properties:
+    urls:
+      type: array
+      description: Page URLs found on the site.
+      items:
+        type: string
+    credits_used:
+      type: number
+      description: Gainflow credits spent on this call.
+extra:
+  python:
+    source: tools/map_site.py

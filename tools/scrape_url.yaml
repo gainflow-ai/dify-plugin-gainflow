@@ -1,0 +1,66 @@
+identity:
+  name: scrape_url
+  author: gainflow
+  label:
+    en_US: Scrape URL
+description:
+  human:
+    en_US: Read one public web page or PDF as it is now and return it as Markdown. Costs 1 Gainflow credit, 2 for more complex pages, plus 4 with extraction.
+  llm: Use this when the answer depends on what a specific web page or PDF says today, such as prices, docs, listings or contact details. Returns the page as Markdown with its title and source, and optional extracted fields. Costs 1 Gainflow credit, 2 for more complex pages, plus 4 with extract_prompt.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: Full http or https URL of the page or PDF to read.
+    llm_description: Full http or https URL of the page or PDF to read.
+    placeholder:
+      en_US: https://gainflow.ai/pricing
+  - name: extract_prompt
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Fields to extract
+    human_description:
+      en_US: Optional. Describe in plain English which fields to pull out of the page. They are returned as JSON next to the Markdown.
+    llm_description: Optional fields to pull out of the page in plain English, returned as JSON. Adds 4 credits.
+    placeholder:
+      en_US: plan names and monthly prices
+  - name: max_age_sec
+    type: number
+    required: false
+    form: form
+    min: 0
+    label:
+      en_US: Cache age limit (seconds)
+    human_description:
+      en_US: Accept a saved copy of the page up to this many seconds old. Use 0 to read the page live. Leave empty for the default.
+    llm_description: Accept a cached copy up to this many seconds old; 0 reads the page live.
+output_schema:
+  type: object
+  properties:
+    url:
+      type: string
+      description: Final URL of the page that was read.
+    title:
+      type: string
+      description: Page title.
+    markdown:
+      type: string
+      description: Page content as Markdown.
+    truncated:
+      type: boolean
+      description: True when the page was longer than the returned Markdown.
+    extracted:
+      type: object
+      description: Fields pulled out with the extraction prompt, when one was given.
+    credits_used:
+      type: number
+      description: Gainflow credits spent on this call.
+extra:
+  python:
+    source: tools/scrape_url.py

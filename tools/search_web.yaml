@@ -1,0 +1,54 @@
+identity:
+  name: search_web
+  author: gainflow
+  label:
+    en_US: Search Web
+description:
+  human:
+    en_US: Search the web and return titles, URLs and snippets. Costs 2 Gainflow credits.
+  llm: Use this when you need to find which pages exist on a topic. Returns numbered results with title, URL and snippet. Snippets can be out of date, so read the pages that matter with the Scrape URL tool. Costs 2 Gainflow credits.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+    human_description:
+      en_US: What to search for, in plain words.
+    llm_description: What to search for, in plain words.
+    placeholder:
+      en_US: Gainflow pricing plans
+  - name: limit
+    type: number
+    required: false
+    form: form
+    default: 5
+    min: 1
+    max: 20
+    label:
+      en_US: Number of results
+    human_description:
+      en_US: How many results to return, from 1 to 20.
+    llm_description: How many results to return, from 1 to 20.
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      description: Search results in ranked order.
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          url:
+            type: string
+          snippet:
+            type: string
+    credits_used:
+      type: number
+      description: Gainflow credits spent on this call.
+extra:
+  python:
+    source: tools/search_web.py
