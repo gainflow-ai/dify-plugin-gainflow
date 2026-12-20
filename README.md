@@ -26,6 +26,10 @@ Each tool returns a text answer and a JSON object, so the result can go straight
 
 A typical agent flow is Search Web to find pages, then Scrape URL to read the best ones.
 
+To check the text your agent will receive, [see an example page converted to Markdown](https://gainflow.ai/tools/website-to-markdown) and [inspect the Scrape URL response fields](https://docs.gainflow.ai/api-reference/scraping/scrape-a-page).
+
+For Lookup Brand, [preview a brand kit](https://gainflow.ai/tools/brand-lookup). If you enable the KYB audit, [check how to review missing or conflicting evidence](https://docs.gainflow.ai/guides/website-kyb-api).
+
 ## Credentials and connection requirements
 
 - Credential: one Gainflow API key.
