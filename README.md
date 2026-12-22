@@ -13,7 +13,7 @@ Each tool returns a text answer and a JSON object, so the result can go straight
 
 ## Setup
 
-1. Create a Gainflow API key at https://app.gainflow.ai/api-keys. New accounts get 1,000 free credits.
+1. Create a Gainflow API key at https://app.gainflow.ai/api-keys. New accounts get 1,000 free credits a month.
 2. In Dify, open Plugins, install Gainflow, then open its settings and paste the key into "Gainflow API key". Dify checks the key with a balance request that spends no credits.
 3. Add the tools to an agent, or add a Gainflow node to a workflow or chatflow.
 

@@ -1,6 +1,6 @@
 [project]
 name = "gainflow-dify-plugin"
-version = "0.0.1"
+version = "0.0.2"
 description = "Gainflow tools for Dify: read web pages and PDFs as Markdown, search the web, map sites, and look up brand kits with KYB."
 requires-python = ">=3.12,<3.14"
 dependencies = [
